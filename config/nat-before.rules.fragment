@@ -1,0 +1,7 @@
+# NAT para la red interna del laboratorio.
+# Integrar en /etc/ufw/before.rules antes de *filter.
+# No reemplazar el archivo completo ni duplicar una tabla NAT existente.
+*nat
+:POSTROUTING ACCEPT [0:0]
+-A POSTROUTING -s 172.16.0.0/24 -o enp0s3 -j MASQUERADE
+COMMIT
